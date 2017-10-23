@@ -44,46 +44,67 @@ clip_stack_new(char *data)
 void
 clip_stack_push(clip_stack_t *child, clip_stack_t *root)
 {
-  if (root->left)
-    return clip_stack_push (child, root->left);
-  else {
-    root->left = child;
-    child->idx = root->idx++;
-  }
+  clip_stack_t *tmp = root;
+  while (tmp)
+    {
+      if (tmp->next)
+        tmp = tmp->left;
+      else
+        break;
+    }
+
+  tmp->left = child;
+  child->idx = tmp->idx++;
 }
 
 clip_stack_t*
 clip_stack_get_top(clip_stack_t *root)
 {
-  if (root->left)
-    return clip_stack_pop (root->left);
-  else
-    return root;
+  clip_stack_t *tmp = root;
+  while (tmp)
+    {
+      if (tmp->left)
+        tmp = tmp->left;
+      else
+        break;
+    }
+
+  return tmp;
 }
 
 clip_stack_t*
 clip_stack_pop(clip_stack_t *root)
 {
-  // like the other, but we need to look two in front to pop from stack
-  if (root->left->left) {
-    return clip_stack_pop (root->left);
-  } else {
+  clip_stack_t *tmp = root;
+  while (tmp)
+    {
+      if (tmp->left->left)
+        tmp = tmp->left;
+      else
+        break;
+    }
 
-    clip_stack_t *tmp = root->left;
-    root->left = NULL;
+  clip_stack_t *ret = tmp->left;
 
-    return tmp;
+  tmp->left = NULL;
 
-  }
+  return ret;
 }
 
 void
 clip_stack_free(clip_stack_t *root)
 {
-  if (root->left)
+  clip_stack_t *tmp = root;
+  while (tmp)
     {
-      clip_stack_t tmp = &root->left;
-      free (root);
-      clip_stack_free (&tmp);
+      // try to isolate the left
+      // most likely will not work
+      clip_stack_t *t = tmp->left;
+      clip_stack_t *_t = tmp;
+      tmp = NULL;
+
+      free(_t);
+
+      tmp = t;
     }
 }

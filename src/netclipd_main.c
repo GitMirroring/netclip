@@ -43,7 +43,7 @@ netclip_sock_t server; // the server socket description
 static inline void
 __start_log()
 {
-  openlog("netclipd", LOG_PID, LOG_DAEMON);
+  openlog("netclipd", LOG_PID | LOG_CONS, LOG_DAEMON);
 }
 
 static void
