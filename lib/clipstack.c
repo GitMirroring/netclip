@@ -29,82 +29,62 @@
 #include <string.h>
 
 clip_stack_t*
-clip_stack_new(char *data)
+clip_stack_new(int size)
 {
-  clip_stack_t *tmp;
-  tmp->buffer = malloc (sizeof(data)); // allocate buffer to be data's size
-  tmp->buffer = strdup (data); // dump string's data into the buffer
-  tmp->idx    = -1;
-  tmp->left   = NULL;
-  //  root->left  = tmp;
+  // Create a fully initilized stack
+  clip_stack_t *tmp = malloc (sizeof(clip_stack_t));  // allocate a stack obj
+  tmp->clip_array   = malloc (sizeof(clip_t) * size); // allocate an array
+  tmp->max_size     = size;
+  tmp->top_idx      = 0;
 
   return tmp;
 }
 
-void
-clip_stack_push(clip_stack_t *child, clip_stack_t *root)
+clip_t*
+clip_new(char *data, char *sender)
 {
-  clip_stack_t *tmp = root;
-  while (tmp)
-    {
-      if (tmp->next)
-        tmp = tmp->left;
-      else
-        break;
-    }
+  clip_t *tmp = malloc (sizeof(clip_t));
+  tmp->buffer = malloc (sizeof(data));
+  tmp->buffer = strdup (data);
+  tmp->sender = ((sender != NULL) ? strdup(sender) : NULL );
+  tmp->size   = sizeof (tmp->buffer);
 
-  tmp->left = child;
-  child->idx = tmp->idx++;
+  return tmp;
 }
 
-clip_stack_t*
+int
+clip_stack_push(clip_stack_t *stack, clip_t *clip)
+{
+  //  TODO: assert that there is room for the next clip
+  if ((sizeof(stack->clip_array) / sizeof(clip_t)) + 1 > stack->max_size)
+    return -1;
+
+  stack->clip_array[stack->top_idx++] = clip; // place clip in top index
+
+  return 0;
+}
+
+clip_t*
 clip_stack_get_top(clip_stack_t *root)
 {
-  clip_stack_t *tmp = root;
-  while (tmp)
-    {
-      if (tmp->left)
-        tmp = tmp->left;
-      else
-        break;
-    }
-
-  return tmp;
+  // get top increment, but don't scale it down
+  return root->clip_array[root->top_idx];
 }
 
-clip_stack_t*
+clip_t*
 clip_stack_pop(clip_stack_t *root)
 {
-  clip_stack_t *tmp = root;
-  while (tmp)
-    {
-      if (tmp->left->left)
-        tmp = tmp->left;
-      else
-        break;
-    }
+  // get top and set it's place to null
+  clip_t *clip = root->clip_array[root->top_idx];
+  root->clip_array[root->top_idx--] = 0;
 
-  clip_stack_t *ret = tmp->left;
-
-  tmp->left = NULL;
-
-  return ret;
+  return clip;
 }
 
 void
 clip_stack_free(clip_stack_t *root)
 {
-  clip_stack_t *tmp = root;
-  while (tmp)
-    {
-      // try to isolate the left
-      // most likely will not work
-      clip_stack_t *t = tmp->left;
-      clip_stack_t *_t = tmp;
-      tmp = NULL;
-
-      free(_t);
-
-      tmp = t;
-    }
+  // free the stack's internal array and then the stack itself
+  free (root->clip_array);
+  free (root);
 }

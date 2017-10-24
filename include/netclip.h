@@ -45,14 +45,23 @@
 #define ANSI_COLOR_YELLOW  "\x1b[33m"
 #define ANSI_COLOR_RESET   "\x1b[0m"
 
+#define NC_DEFAULT_SIZE   32
+
 /* Declaration of types */
 
 /* clip_t -- represents a text clip */
 typedef struct clip
 {
-  char        *buffer; // buffer that stores clip size
-  int          idx;    // index of clip
-  struct clip *left;   // cliping to the left
+  char *buffer; // buffer of data
+  char *sender; // host from where it was gotten
+  int   size;   // size of data
+} clip_t;
+
+typedef struct clip_stack
+{
+  clip_t **clip_array; // array of clipings
+  int      top_idx;    // index of top item
+  int      max_size;   // total allowed size of stack
 } clip_stack_t;
 
 /* Declaration of functions */
@@ -64,22 +73,25 @@ typedef struct clip
    clip_t* --> pointer to left clip
 */
 clip_stack_t*
-clip_stack_new(char*);
+clip_stack_new(int);
+
+clip_t*
+clip_new(char *, char *);
 
 /* clip_stack_free -- frees a stack */
 void
 clip_stack_free(clip_stack_t*);
 
 /* clip_stack_push -- pushes a new clip onto the stack */
-void
-clip_stack_push(clip_stack_t*, clip_stack_t*);
+int
+clip_stack_push(clip_stack_t*, clip_t*);
 
 /* Get the top item without popping the stack */
-clip_stack_t*
+clip_t*
 clip_stack_get_top(clip_stack_t*);
 
 /* clip_stack_pop -- pops a clip from the stack */
-clip_stack_t*
+clip_t*
 clip_stack_pop(clip_stack_t*);
 
 /* Networking functions */
@@ -98,7 +110,7 @@ netclip_serv_init(int);
 
 /* Send a clip */
 int
-netclip_net_send(int, const char*, clip_stack_t*);
+netclip_net_send(int, const char*, clip_t*);
 
 /* Recv a clip */
 int
