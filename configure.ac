@@ -29,6 +29,8 @@ LT_INIT
 AC_CONFIG_FILES([
     Makefile
     src/Makefile
+    src/netclip/Makefile
+    src/netclipd/Makefile
     doc/Makefile
     include/Makefile
     lib/Makefile

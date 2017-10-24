@@ -1,4 +1,5 @@
 
+
 /*
 
   netclipd_main.c -- main entry point for netclipd
@@ -40,18 +41,12 @@ clip_stack_t *root_stack; // this is the stack for the clippings
 
 netclip_sock_t server; // the server socket description
 
-static inline void
-__start_log()
-{
-  openlog("netclipd", LOG_PID | LOG_CONS, LOG_DAEMON);
-}
-
 static void
 __quit_program()
 {
-  closelog();
-  clip_stack_free(root_stack);
-  close(server);
+  closelog ();
+  clip_stack_free (root_stack);
+  close (server);
 }
 
 /* TODO: make this less catostrophic */
@@ -59,7 +54,7 @@ __quit_program()
 int main(int argc, char **argv)
 {
 
-  // Start by forking process
+  /* Daemon Setup */
   pid_t pid, sid;
 
   pid = fork ();
@@ -71,9 +66,6 @@ int main(int argc, char **argv)
 
   // change file mask
   umask (0);
-
-  // enable logging
-  __start_log ();
 
   // create new session
   sid = setsid ();
@@ -128,7 +120,7 @@ int main(int argc, char **argv)
         {
           // handle create
           char *buffer = malloc (512);
-          ret = netclip_new_recv (conn, buffer); // read buffer
+          ret = netclip_net_recv (conn, buffer); // read buffer
           if (ret < 0)
             {
               syslog (LOG_ERR, "No clipping read\n");

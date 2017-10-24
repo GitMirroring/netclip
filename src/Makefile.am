@@ -19,14 +19,16 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 
-AM_CPPFLAGS = -I$(top_srcdir)/include
-AM_CCFLAGS  = -Wall -Wextra -Werror -pedantic
+#AM_CPPFLAGS = -I$(top_srcdir)/include
+#AM_CCFLAGS  = -Wall -Wextra -Werror -pedantic
 #AM_LDFLAGS =
 
-bin_PROGRAMS = netclipd netclip
+#bin_PROGRAMS = netclipd netclip
 
-netclipd_SOURCES = netclipd_main.c
-netclipd_LDADD = $(top_srcdir)/lib/libnetclip.la
+#netclipd_SOURCES = netclipd_main.c
+#netclipd_LDADD = $(top_srcdir)/lib/libnetclip.la
 
-netclip_SOURCES = netclip_main.c
-netclip_LDADD = $(top_srcdir)/lib/libnetclip.la
+#netclip_SOURCES = netclip_main.c
+#netclip_LDADD = $(top_srcdir)/lib/libnetclip.la
+
+SUBDIRS = netclipd netclip

@@ -53,7 +53,7 @@ IMPROVEMENTS
 
 [    ]  *. Modify netclipd daemon to be less catostrophic
 [    ]  *. Break processes int netclipd_main into smaller parts
-[    ]  *. CHANGE STACK TO AN ARRAY IMPLEMENTATION INSTEAD OF LINKED LIST
+[done]  *. CHANGE STACK TO AN ARRAY IMPLEMENTATION INSTEAD OF LINKED LIST
 
 BUGS
 ----
