@@ -43,7 +43,10 @@ static char **err_msgs =
     "Error: Could not change SID",
     "Error: Could not change directory",
     "Error: Could not allocate stack",
-    "Error: Could not accept client"
+    "Error: Could not accept client",
+    "Error: Could not dump string into buffer",
+    "Error: Command not found",
+    "Error: Undefined error encountered"
   };
 
 

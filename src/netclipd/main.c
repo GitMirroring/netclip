@@ -116,5 +116,16 @@ int main(int argc, char **argv)
   // this is the actual daemon loop. Return whatever it's return code is
   ret = main_loop(server, root_stack);
 
+  /* Error encountered*/
+  if (ret != 0)
+    {
+      log_code(OTHER);
+      close_daemon();
+    }
+
+  syslog(LOG_INFO, "Successful execution");
+
+  close_daemon();
+
   return ret;
 }

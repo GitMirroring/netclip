@@ -55,6 +55,7 @@ typedef struct clip
   char *buffer; // buffer of data
   char *sender; // host from where it was gotten
   int   size;   // size of data
+  //  int   only_s; // return clipping only to the original sender
 } clip_t;
 
 typedef struct clip_stack

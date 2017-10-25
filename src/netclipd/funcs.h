@@ -52,7 +52,10 @@ enum err
     NO_SETSID     = 10,
     NO_CHDIR      = 11,
     NO_STACK_MAKE = 12,
-    NO_ACCEPT     = 13
+    NO_ACCEPT     = 13,
+    DUMP_ERR      = 14,
+    NO_CMD        = 15,
+    OTHER         = 16
   };
 
 /* Initiates logging */
