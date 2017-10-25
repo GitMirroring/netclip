@@ -1,8 +1,7 @@
 
 /*
 
-  netclipd_funcs.c -- This file contains definitions of functions to be used
-                      in netclipd
+  inline.c -- Implementation of smaller functions
   Copyright (C) 2017  Charlie Sale
 
   This file is part of netclip
@@ -22,35 +21,14 @@
 
 */
 
-#ifndef NETCLIPD_FUNC_H
-#define NETCLIPD_FUNC_H
-
+#include "funcs.h"
 #include <netclip.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
 #include <string.h>
 #include <syslog.h>
-#include <sys/types.h>
-#include <sys/stat.h>
 
-// is logging started?
-#define IS_LOGGING 0
-
-enum err
-  {
-    NO_CONNECT   = 0,
-    READ_ERR     = 1,
-    WRITE_ERR    = 2,
-    MEM_EXHAUST  = 3,
-    STACK_FULL   = 4,
-    NO_CLIP_MAKE = 5,
-    PUSH_ERR     = 6,
-    POP_ERR      = 7,
-    GET_ERR      = 8
-  };
-
-extern char **err_msgs =
+static char **err_msgs =
   {
     "Error: Could not start server",
     "Error: Could not read data",
@@ -60,30 +38,59 @@ extern char **err_msgs =
     "Error: Could not create new clip",
     "Error: Could not push clip to stack",
     "Error: Could not pop clip from stack",
-    "Error: Could not get clip from stack"
+    "Error: Could not get clip from stack",
+    "Error: Could not fork session",
+    "Error: Could not change SID",
+    "Error: Could not change directory",
+    "Error: Could not allocate stack",
+    "Error: Could not accept client"
   };
 
-/* Initiates logging */
-inline void
-start_log();
 
 inline void
-log_code(enum err c);
+start_log()
+{
+  // Only open the syslog connection
+  openlog("netclipd", LOG_CONS | LOG_PID, LOG_DAEMON);
+}
 
-/* Frees daemon resources */
+inline void
+log_code(enum err c)
+{
+  // log message based on what code is
+  syslog(LOG_ERR, "%s", err_msgs[c]);
+}
+
 void
-stop_daemon(int, clip_stack_t*);
+stop_daemon(int sock, clip_stack_t *stack)
+{
+  // close the socket, free the clipstack, and exit
+  close(sock);
+  clip_stack_free(stack);
+  syslog(LOG_NOTICE, "netclipd is closing");
+  closelog();
+}
 
-/* Create server and exit if failed */
-void
-start_server(int*);
+/* Key
 
-/* Returns a number relating to the code */
+   1  -- create
+   2  -- read
+   3  -- get
+   4  -- null
+   -1 -- error
+ */
+
 int
-eval_code(char *);
-
-/* Actual main loop for daemon */
-int
-main_loop(int);
-
-#endif // NETCLIPD_FUNC_H
+eval_code(char *code)
+{
+  if (!strcmp(code, NCR_CREAT))
+    return 1;
+  else if (!strcmp(code, NCR_READ))
+    return 2;
+  else if (!strcmp(code, NCR_GET))
+    return 3;
+  else if (!strcmp(code, NCR_NIL))
+    return 4;
+  else
+    return -1;
+}

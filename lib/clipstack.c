@@ -33,6 +33,7 @@ clip_stack_new(int size)
 {
   // Create a fully initilized stack
   clip_stack_t *tmp = malloc (sizeof(clip_stack_t));  // allocate a stack obj
+  if (!tmp)           return NULL;
   tmp->clip_array   = malloc (sizeof(clip_t) * size); // allocate an array
   tmp->max_size     = size;
   tmp->top_idx      = 0;
