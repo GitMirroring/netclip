@@ -50,7 +50,7 @@ netclip_cli_init(const char *host, int port)
 
   // quick little conv
   char number[10];
-  itoa(port, number, 20);
+  sprintf(number, "%d", port);
 
   // get connection info
   int ret = getaddrinfo(host, number, &hints, &servinfo);
@@ -86,12 +86,13 @@ netclip_serv_init(int port)
 
   hints.ai_family = AF_UNSPEC;
   hints.ai_socktype = SOCK_STREAM;
-  hints.ai_flags = AF_PASSIVE; // autoset IP
+  hints.ai_flags = AI_PASSIVE; // autoset IP
 
   int status;
 
   char num[10];
-  itoa(port, num, 20);
+  //itoa(port, num, 20);
+  sprintf(num, "%d", port);
 
   status = getaddrinfo(NULL, num, &hints, &info);
   if (status != 0)
@@ -110,7 +111,7 @@ netclip_serv_init(int port)
 }
 
 int
-netclip_net_send(int fd, const char *req, clip_stack_t *clip)
+netclip_net_send(int fd, const char *req, clip_t *clip)
 {
   int status;
 
@@ -136,7 +137,7 @@ netclip_net_recv(int fd, char *request)
 
   status = recv(fd, buf, sizeof buf, 0);
   if (status < 0)
-    return NULL;
+    return -1;
 
   request = strdup(buf);
 

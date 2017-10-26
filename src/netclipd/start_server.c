@@ -23,7 +23,7 @@
 */
 
 #include <netclip.h>
-#include "func.h"
+#include "funcs.h"
 
 int
 start_server(int *server)

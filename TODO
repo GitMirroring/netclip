@@ -40,19 +40,20 @@ PROJECT DEVELOPMENT PLAN
 [done]     *. Develop serverside (libmicrohttpd? Handwritten?)
 [done]     *. Functions for appending to clip stack
 [done]     *. Functions for sending and recieving clips
-[    ]  *. Write daemon off of API (libnetclip)
+[done]  *. Write daemon off of API (libnetclip)
 [done]     *. Handle incoming clipings
 [done]     *. Work as system process
-[    ]     *. Shell options (getopt)
+[    ]     *. Config file
 [    ]  *. Write front end for dispatching and retrieving clips
 [    ]     *. Commands: copy, paste, get, kill
 [    ]     *. Use signals?
+[    ]  *. Write C API for use in different programs
+[    ]     *. Functions for initiation, copy, paste, get, etc..
+[    ]  *. Write python API
 
 IMPROVEMENTS
 ------------
 
-[    ]  *. Modify netclipd daemon to be less catostrophic
-[    ]  *. Break processes int netclipd_main into smaller parts
 [done]  *. CHANGE STACK TO AN ARRAY IMPLEMENTATION INSTEAD OF LINKED LIST
 
 BUGS

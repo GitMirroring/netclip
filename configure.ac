@@ -26,10 +26,10 @@ AC_PROG_CC([gcc])
 AM_PROG_AR
 LT_INIT
 
+# don't forget to add netclip later
 AC_CONFIG_FILES([
     Makefile
     src/Makefile
-    src/netclip/Makefile
     src/netclipd/Makefile
     doc/Makefile
     include/Makefile

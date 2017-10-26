@@ -31,4 +31,4 @@
 #netclip_SOURCES = netclip_main.c
 #netclip_LDADD = $(top_srcdir)/lib/libnetclip.la
 
-SUBDIRS = netclipd netclip
+SUBDIRS = netclipd #netclip

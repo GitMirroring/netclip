@@ -25,5 +25,5 @@ AM_CCFLAGS  = -Wall -Wextra -Werror -pedantic -O2
 
 bin_PROGRAMS = netclip
 
-netclip_SOURCES = netclip_main.c
+netclip_SOURCES = main.c
 netclip_LDADD = $(top_srcdir)/lib/libnetclip.la

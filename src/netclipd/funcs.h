@@ -59,15 +59,15 @@ enum err
   };
 
 /* Initiates logging */
-inline void
+void
 start_log();
 
-inline void
+void
 log_code(enum err c);
 
 /* Frees daemon resources */
 void
-stop_daemon(int, clip_stack_t*);
+close_daemon(int, clip_stack_t*);
 
 /* Create server and exit if failed */
 int

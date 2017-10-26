@@ -64,7 +64,7 @@ main_loop(int server, clip_stack_t *stack)
       int conn = __accept_conn(server, NULL);
       if (conn < 0)
         {
-          syslog(NO_ACCEPT);
+          log_code(NO_ACCEPT);
           //          stop_daemon(server, stack);
           return 1;
         }
@@ -78,7 +78,7 @@ main_loop(int server, clip_stack_t *stack)
 
         case 1: /* Create */
 
-          ret = __handle_create(server, stack);
+          ret = __handle_create(server, stack, NULL);
           if (ret) return 1;
 
           break;
@@ -138,9 +138,10 @@ __accept_conn(int server, char* host_buf)
 
   // this may throw an error
   if (host_buf)
-    host_buf = strdup(addr->sin_addr.s_addr);
-
-  free(addr);
+    {
+      #warning Host_buffer will still be set to NULL
+      host_buf = NULL;
+    }
 
   return fd;
 }
@@ -217,7 +218,7 @@ static int
 __handle_read(int conn, clip_stack_t *stack)
 {
   // get (not pop) top node
-  clip_t *clip = clip_stack_get(stack);
+  clip_t *clip = clip_stack_get_top(stack);
   if (!clip)
     {
       log_code(GET_ERR);

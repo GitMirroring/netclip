@@ -11824,7 +11824,8 @@ CC=$lt_save_CC
 
 
 
-ac_config_files="$ac_config_files Makefile src/Makefile src/netclip/Makefile src/netclipd/Makefile doc/Makefile include/Makefile lib/Makefile"
+# don't forget to add netclip later
+ac_config_files="$ac_config_files Makefile src/Makefile src/netclipd/Makefile doc/Makefile include/Makefile lib/Makefile"
 
 
 cat >confcache <<\_ACEOF
@@ -12855,7 +12856,6 @@ do
     "libtool") CONFIG_COMMANDS="$CONFIG_COMMANDS libtool" ;;
     "Makefile") CONFIG_FILES="$CONFIG_FILES Makefile" ;;
     "src/Makefile") CONFIG_FILES="$CONFIG_FILES src/Makefile" ;;
-    "src/netclip/Makefile") CONFIG_FILES="$CONFIG_FILES src/netclip/Makefile" ;;
     "src/netclipd/Makefile") CONFIG_FILES="$CONFIG_FILES src/netclipd/Makefile" ;;
     "doc/Makefile") CONFIG_FILES="$CONFIG_FILES doc/Makefile" ;;
     "include/Makefile") CONFIG_FILES="$CONFIG_FILES include/Makefile" ;;

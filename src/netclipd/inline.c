@@ -28,7 +28,7 @@
 #include <string.h>
 #include <syslog.h>
 
-static char **err_msgs =
+static char *err_msgs[] =
   {
     "Error: Could not start server",
     "Error: Could not read data",
@@ -65,12 +65,12 @@ log_code(enum err c)
 }
 
 void
-stop_daemon(int sock, clip_stack_t *stack)
+close_daemon(int sock, clip_stack_t *stack)
 {
   // close the socket, free the clipstack, and exit
   close(sock);
   clip_stack_free(stack);
-  syslog(LOG_NOTICE, "netclipd is closing");
+  syslog(LOG_INFO, "netclipd is closing");
   closelog();
 }
 

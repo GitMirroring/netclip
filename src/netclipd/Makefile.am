@@ -20,13 +20,16 @@
 
 
 AM_CPPFLAGS       = -I$(top_srcdir)/include
-AM_CCFLAGS        = -Wall -Wextra -Werror -pedantic -O2
+AM_CCFLAGS        = -Wall -Wextra -Werror -pedantic -O2 -g
 #AM_LDFLAGS =
 
 bin_PROGRAMS      = netclipd
 
-netclipd_SOURCES  = netclipd_main.c \
-                    netclipd_func.c
+netclipd_LDADD    = $(top_builddir)/lib/libnetclip.la
 
-noinst_HEADERS    = netclipd_func.h
-netclipd_LDADD    = $(top_srcdir)/lib/libnetclip.la
+netclipd_SOURCES  = main.c \
+                    inline.c \
+				    main_loop.c \
+				    start_server.c
+
+noinst_HEADERS    = funcs.h
