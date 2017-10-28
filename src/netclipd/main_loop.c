@@ -33,6 +33,7 @@
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <memory.h>
+#include <config.h>
 
 static int
 __accept_conn(int server, char *host_buf);
@@ -149,6 +150,8 @@ __accept_conn(int server, char* host_buf)
 static int
 __get_cmd(int conn)
 {
+  int ret;
+
   char *buffer = malloc(sizeof(NCR_NIL));
   if (!buffer)
     {
@@ -156,7 +159,7 @@ __get_cmd(int conn)
       return -1;
     }
 
-  int ret = netclip_net_recv(conn, buffer);
+  ret = netclip_net_recv(conn, buffer);
   if (ret < 0)
     {
       log_code(READ_ERR);

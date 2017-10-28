@@ -120,6 +120,9 @@ netclip_net_send(int fd, const char *req, clip_t *clip)
   if (status < 0)
     return -1;
 
+  if (!clip)
+    return status; // if clip is not given, then don't send it
+
   // send data
   status = send(fd, clip->buffer, sizeof clip->buffer, 0);
   if (status < 0)

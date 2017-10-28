@@ -28,10 +28,7 @@
 #include <unistd.h>
 #include <getopt.h>
 #include "funcs.h"
-
-#ifdef HAVE_CONFIG
 #include <config.h>
-#endif
 
 /* Define a few constants */
 
@@ -42,6 +39,7 @@ static const struct option long_opts[] =
   {
     { "ip",      required_argument, NULL, 'i' },
     { "copy",    required_argument, NULL, 'c' },
+    { "file",    required_argument, NULL, 'f' },
     { "paste",   no_argument,       NULL, 'p' },
     { "get",     no_argument,       NULL, 'g' },
     { "help",    no_argument,       NULL, 'h' },
@@ -49,7 +47,7 @@ static const struct option long_opts[] =
     { "version", no_argument,       NULL, 'v' }
   };
 
-static const char *optStr = "i:c:pghVv";
+static const char *optStr = "i:c:f:pghVv";
 
 static netclip_opts_t options; // program options
 
@@ -86,18 +84,28 @@ int main(int argc, char **argv)
     {
     case 1:
       /* Copy */
+      ret = handle_copy(client, options);
+      if (ret < 0)
+        return 1;
       break;
 
     case 2:
       /* Paste */
+      ret = handle_paste(client, options);
+      if (ret < 0)
+        return 1;
       break;
 
     case 3:
       /* Get */
+      ret = handle_get(client, options);
+      if (ret < 0)
+        return 1;
       break;
 
     default:
-      /*err*/
+      fprintf(stderr, "Error handling command\n");
+      return 1;
       break;
     }
 

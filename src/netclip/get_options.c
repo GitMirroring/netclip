@@ -26,7 +26,7 @@
 #include "funcs.h"
 
 netclip_opts_t
-get_options(int argc, char **argv, const char *optstr, struct option *opts)
+get_options(int argc, char **argv, const char *optstr, const struct option *opts)
 {
   netclip_opts_t options;
 
@@ -67,7 +67,7 @@ get_options(int argc, char **argv, const char *optstr, struct option *opts)
           break;
 
         case 'c':
-          options.copy = 1;
+          options.copy = optarg;
           break;
 
         case 'p':
@@ -76,6 +76,17 @@ get_options(int argc, char **argv, const char *optstr, struct option *opts)
 
         case 'g':
           options.get = 1;
+          break;
+
+        case 'f':
+          options.outfd = fopen(optarg, "r+"); // read and write file
+          if (!options.outfd)
+            {
+              fprintf(stderr, "Error opening file\n");
+              options.err = 1;
+              break;
+            }
+
           break;
 
         case '?':

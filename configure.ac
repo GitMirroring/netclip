@@ -49,6 +49,7 @@ AC_CONFIG_HEADERS([include/config.h])
 AC_CONFIG_FILES([
     Makefile
     src/Makefile
+    src/netclip/Makefile
     src/netclipd/Makefile
     doc/Makefile
     include/Makefile

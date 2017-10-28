@@ -34,10 +34,7 @@
 #include <sys/stat.h>
 #include <syslog.h>
 #include "funcs.h"
-
-#ifdef CONFIG_H
 #include <config.h>
-#endif
 
 #define SYSV 1
 

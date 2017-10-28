@@ -11873,7 +11873,6 @@ $as_echo "#define WITH_SYSV 0" >>confdefs.h
 
 fi
 
-
 # Add start system configuration
 
 
@@ -11883,7 +11882,7 @@ ac_config_headers="$ac_config_headers include/config.h"
 
 
 # don't forget to add netclip later
-ac_config_files="$ac_config_files Makefile src/Makefile src/netclipd/Makefile doc/Makefile include/Makefile lib/Makefile"
+ac_config_files="$ac_config_files Makefile src/Makefile src/netclip/Makefile src/netclipd/Makefile doc/Makefile include/Makefile lib/Makefile"
 
 
 cat >confcache <<\_ACEOF
@@ -12899,6 +12898,7 @@ do
     "include/config.h") CONFIG_HEADERS="$CONFIG_HEADERS include/config.h" ;;
     "Makefile") CONFIG_FILES="$CONFIG_FILES Makefile" ;;
     "src/Makefile") CONFIG_FILES="$CONFIG_FILES src/Makefile" ;;
+    "src/netclip/Makefile") CONFIG_FILES="$CONFIG_FILES src/netclip/Makefile" ;;
     "src/netclipd/Makefile") CONFIG_FILES="$CONFIG_FILES src/netclipd/Makefile" ;;
     "doc/Makefile") CONFIG_FILES="$CONFIG_FILES doc/Makefile" ;;
     "include/Makefile") CONFIG_FILES="$CONFIG_FILES include/Makefile" ;;

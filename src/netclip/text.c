@@ -25,11 +25,7 @@
 
 #include <stdio.h>
 #include "funcs.h"
-
-#ifdef HAVE_CONFIG
 #include <config.h>
-#endif
-
 
 void
 print_help()

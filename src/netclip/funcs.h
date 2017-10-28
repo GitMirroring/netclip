@@ -24,6 +24,8 @@
 
 #include <netclip.h>
 #include <getopt.h>
+#include <stdio.h>
+#include <config.h>
 
 /* All program options */
 typedef struct
@@ -36,6 +38,7 @@ typedef struct
   int   paste;     // if paste text
   int   get;       // if get text
   int   err;       // error is set, cannot do anything
+  FILE *outfd;     // file descriptor to output to
 } netclip_opts_t;
 
 
@@ -50,13 +53,13 @@ void
 print_version();
 
 netclip_opts_t
-get_options(int, char**, const char*, struct option*);
+get_options(int, char**, const char*, const struct option*);
 
 int
 handle_copy(int, netclip_opts_t);
 
 int
-handle_paste(int, netclip_opts_t, char*);
+handle_paste(int, netclip_opts_t);
 
 int
-handle_get(int, netclip_opts_t, char*);
+handle_get(int, netclip_opts_t);

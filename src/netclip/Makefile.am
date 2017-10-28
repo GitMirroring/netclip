@@ -19,11 +19,15 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 
-AM_CPPFLAGS = -I$(top_srcdir)/include
-AM_CCFLAGS  = -Wall -Wextra -Werror -pedantic -O2
+AM_CPPFLAGS      = -I$(top_srcdir)/include
+AM_CCFLAGS       = -Wall -Wextra -Werror -pedantic -O2
 #AM_LDFLAGS =
 
-bin_PROGRAMS = netclip
+bin_PROGRAMS     = netclip
 
-netclip_SOURCES = main.c
-netclip_LDADD = $(top_srcdir)/lib/libnetclip.la
+netclip_SOURCES  = main.c \
+				   command_handlers.c \
+				   get_options.c \
+				   text.c
+noinst_HEADERS   = funcs.h
+netclip_LDADD    = $(top_builddir)/lib/libnetclip.la

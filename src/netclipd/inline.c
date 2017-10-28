@@ -27,6 +27,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <syslog.h>
+#include <config.h>
 
 static char *err_msgs[] =
   {
