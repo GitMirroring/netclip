@@ -1,0 +1,18 @@
+
+
+
+depend() {
+  after *
+}
+
+start() {
+  ebegin "Starting netclipd"
+  start-stop-daemon --start --exec /usr/bin/netclipd
+  eend $?
+}
+
+end() {
+  ebegin "Stopping netclipd"
+  start-stop-daemon --stop --exec /usr/bin/netclipd
+  eend $?
+}

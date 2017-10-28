@@ -19,7 +19,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 
-AM_CPPFLAGS       = -I$(top_srcdir)/include
+AM_CPPFLAGS       = -I$(top_srcdir)/include -I$(top_srcdir)/m4
 AM_CCFLAGS        = -Wall -Wextra -Werror -pedantic -O2 -g
 #AM_LDFLAGS =
 

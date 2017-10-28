@@ -35,6 +35,12 @@
 #include <syslog.h>
 #include "funcs.h"
 
+#ifdef CONFIG_H
+#include <config.h>
+#endif
+
+#define SYSV 1
+
 // global variables
 clip_stack_t *root_stack; // this is the stack for the clippings
 
@@ -49,6 +55,12 @@ int main(int argc, char **argv)
 
   /* Start logging */
   start_log();
+
+  /*
+    If true, then all of this code is not needed because the init system does
+    that for us.
+   */
+#if WITH_SYSV
 
   /* Daemon Setup */
   pid_t pid, sid;
@@ -91,7 +103,10 @@ int main(int argc, char **argv)
   close (STDOUT_FILENO);
   close (STDERR_FILENO);
 
+#endif // SYSV
+
   /* Setup stack and start server */
+  // NOTE: this may be auto handled by an init system
   root_stack = clip_stack_new(32); // TODO: make this an option
   if (!root_stack)
     {
@@ -100,8 +115,8 @@ int main(int argc, char **argv)
       exit(EXIT_FAILURE);
     }
 
-  ret = start_server(&server);
-  if (ret)
+  ret = start_server(server);
+  if (ret != 0)
     {
       log_code(NO_CONNECT);
       free (root_stack);
@@ -111,7 +126,9 @@ int main(int argc, char **argv)
     }
 
   // set server to listen with 3 backlog
-  listen(server, 3);
+  listen(server, 5);
+
+  syslog(LOG_INFO, "Server started");
 
   // this is the actual daemon loop. Return whatever it's return code is
   ret = main_loop(server, root_stack);

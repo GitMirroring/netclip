@@ -26,7 +26,7 @@
 #include "funcs.h"
 
 int
-start_server(int *server)
+start_server(int server)
 {
   int tmp = netclip_serv_init(8899);
   if (tmp < 0)
@@ -34,7 +34,7 @@ start_server(int *server)
       return tmp;
     }
 
-  *server = tmp;
+  server = tmp;
 
   return 0;
 }

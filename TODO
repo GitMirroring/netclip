@@ -44,9 +44,11 @@ PROJECT DEVELOPMENT PLAN
 [done]     *. Handle incoming clipings
 [done]     *. Work as system process
 [    ]     *. Config file
+[done]  *. Create configure options for init system to be used (systemd, openrc)
 [    ]  *. Write front end for dispatching and retrieving clips
 [    ]     *. Commands: copy, paste, get, kill
-[    ]     *. Use signals?
+[    ]     *. Use signals
+[????]  *. Enable support for systemd, openrc, and sysv
 [    ]  *. Write C API for use in different programs
 [    ]     *. Functions for initiation, copy, paste, get, etc..
 [    ]  *. Write python API
@@ -55,6 +57,9 @@ IMPROVEMENTS
 ------------
 
 [done]  *. CHANGE STACK TO AN ARRAY IMPLEMENTATION INSTEAD OF LINKED LIST
+[    ]  *. Modify the start_server function to not take a pointer.
+[    ]  *. Possibly add dbus support
+[    ]  *. Add systemd.socket support later down the road
 
 BUGS
 ----

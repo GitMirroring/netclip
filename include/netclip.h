@@ -120,8 +120,6 @@ netclip_net_recv(int, char*);
 void
 netclip_net_close(int);
 
-/* The actual netclip API */
-
-/* netclip functions */
+/* Functions for handling the config file */
 
 #endif // DELCS_H

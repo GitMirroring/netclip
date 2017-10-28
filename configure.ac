@@ -26,6 +26,25 @@ AC_PROG_CC([gcc])
 AM_PROG_AR
 LT_INIT
 
+# Macros definition
+AC_ARG_WITH([systemd], [Enable systemd support],
+                       [AC_DEFINE([WITH_SYSTEMD],[1], [Systemd is supported])],
+                       [AC_DEFINE(WITH_SYSTEMD, [0], [Systemd is not supported])])
+
+AC_ARG_WITH([openrc],  [Enable OpenRC support],
+                       [AC_DEFINE(WITH_OPENRC, [1], [OpenRC is supported])],
+                       [AC_DEFINE(WITH_OPENRC, [0], [OpenRC is not supported])])
+
+AC_ARG_WITH([sysv],    [Enable systemv init support],
+                       [AC_DEFINE(WITH_SYSV, [1], [SysV is supported])],
+                       [AC_DEFINE(WITH_SYSV, [0], [SysV is not supported])])
+# Add start system configuration
+
+AC_CONFIG_MACRO_DIR([m4])
+
+# add config header
+AC_CONFIG_HEADERS([include/config.h])
+
 # don't forget to add netclip later
 AC_CONFIG_FILES([
     Makefile

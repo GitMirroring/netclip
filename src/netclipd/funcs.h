@@ -33,6 +33,11 @@
 #include <syslog.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+#include <signal.h>
+
+#ifdef HAVE_CONFIG
+#include <config.h>
+#endif
 
 // is logging started?
 #define IS_LOGGING 0
@@ -71,7 +76,7 @@ close_daemon(int, clip_stack_t*);
 
 /* Create server and exit if failed */
 int
-start_server(int *);
+start_server(int);
 
 /* Returns a number relating to the code */
 int
@@ -80,5 +85,9 @@ eval_code(char *);
 /* Actual main loop for daemon */
 int
 main_loop(int, clip_stack_t*);
+
+/* Signal handling */
+void
+on_sigterm(int);
 
 #endif // NETCLIPD_FUNC_H
