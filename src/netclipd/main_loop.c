@@ -212,7 +212,6 @@ __handle_create(int conn, clip_stack_t *stack, char *host)
   // done
 
   free(buffer);
-  free(clip);
 
   return 0; // success
 }
@@ -236,8 +235,6 @@ __handle_read(int conn, clip_stack_t *stack)
       return -1;
     }
 
-  free(clip);
-
   return 0;
 }
 
@@ -259,8 +256,6 @@ __handle_get(int conn, clip_stack_t *stack)
       log_code(WRITE_ERR);
       return -1;
     }
-
-  free(clip);
 
   // done
 }

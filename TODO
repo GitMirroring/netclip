@@ -57,9 +57,11 @@ IMPROVEMENTS
 ------------
 
 [done]  *. CHANGE STACK TO AN ARRAY IMPLEMENTATION INSTEAD OF LINKED LIST
-[    ]  *. Modify the start_server function to not take a pointer.
+[done]  *. Modify the start_server function to not take a pointer.
 [    ]  *. Possibly add dbus support
 [    ]  *. Add systemd.socket support later down the road
+[done]  *. Need to rewrite netclip's option handling system
+[    ]  *. Fix memory leaks in lib::clipstack::clip_stack_new (valgrind)
 
 BUGS
 ----

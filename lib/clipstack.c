@@ -35,6 +35,7 @@ clip_stack_new(int size)
   clip_stack_t *tmp = malloc (sizeof(clip_stack_t));  // allocate a stack obj
   if (!tmp)           return NULL;
   tmp->clip_array   = malloc (sizeof(clip_t) * size); // allocate an array
+  if (!tmp->clip_array) return NULL;
   tmp->max_size     = size;
   tmp->top_idx      = 0;
 
@@ -45,7 +46,9 @@ clip_t*
 clip_new(char *data, char *sender)
 {
   clip_t *tmp = malloc (sizeof(clip_t));
+  if (!tmp)     return NULL;
   tmp->buffer = malloc (sizeof(data));
+  if (!tmp->buffer) return NULL;
   tmp->buffer = strdup (data);
   tmp->sender = ((sender != NULL) ? strdup(sender) : NULL );
   tmp->size   = sizeof (tmp->buffer);
@@ -86,6 +89,13 @@ void
 clip_stack_free(clip_stack_t *root)
 {
   // free the stack's internal array and then the stack itself
-  free (root->clip_array);
-  free (root);
+  // FIXME: INVALID FREEING OF MEMORY
+
+  int length = sizeof(root) / sizeof(clip_t);
+  for (int i = 0; i < length; i++)
+    {
+      free(root->clip_array[i]);
+    }
+
+  //free (root);
 }

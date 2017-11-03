@@ -34,11 +34,10 @@ typedef struct
   int   help;      // if print help screen
   int   verbose;   // if verbose printing
   char *host;      // if !null, host to send (default, localhost)
-  char *copy;      // if !null, text to copy
+  int   copy;      // if !null, text to copy
   int   paste;     // if paste text
   int   get;       // if get text
-  int   err;       // error is set, cannot do anything
-  FILE *outfd;     // file descriptor to output to
+  FILE *fd;        // file descriptor to output to to input from
 } netclip_opts_t;
 
 
@@ -52,8 +51,9 @@ print_help();
 void
 print_version();
 
+/* Get's options */
 netclip_opts_t
-get_options(int, char**, const char*, const struct option*);
+get_options(int, char**);
 
 int
 handle_copy(int, netclip_opts_t);

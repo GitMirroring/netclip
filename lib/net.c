@@ -69,6 +69,8 @@ netclip_cli_init(const char *host, int port)
   ret = connect(fd, servinfo->ai_addr, servinfo->ai_addrlen);
   if (ret != 0)
     return -1;
+  
+  freeaddrinfo(servinfo);
 
   // socket is connected...
   return fd;
@@ -105,6 +107,8 @@ netclip_serv_init(int port)
   status = bind(fd, info->ai_addr, info->ai_addrlen);
   if (status != 0)
     return -1;
+  
+  freeaddrinfo(info);
 
   // bound
   return fd;

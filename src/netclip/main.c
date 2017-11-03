@@ -30,26 +30,21 @@
 #include "funcs.h"
 #include <config.h>
 
+/* constants for commands */
+enum
+  {
+    CMD_PASTE = 3,
+    CMD_COPY = 1,
+    CMD_GET = 2,
+    CMD_HELP = 4,
+    CMD_VERSION = 5
+  };
+
 /* Define a few constants */
 
 netclip_sock_t client; // client socket descriptor
 
-// options
-static const struct option long_opts[] =
-  {
-    { "ip",      required_argument, NULL, 'i' },
-    { "copy",    required_argument, NULL, 'c' },
-    { "file",    required_argument, NULL, 'f' },
-    { "paste",   no_argument,       NULL, 'p' },
-    { "get",     no_argument,       NULL, 'g' },
-    { "help",    no_argument,       NULL, 'h' },
-    { "verbose", no_argument,       NULL, 'V' },
-    { "version", no_argument,       NULL, 'v' }
-  };
-
-static const char *optStr = "i:c:f:pghVv";
-
-static netclip_opts_t options; // program options
+static netclip_opts_t options;
 
 /* Static functions */
 static int
@@ -63,44 +58,54 @@ int main(int argc, char **argv)
 
   int ret;
 
-  /* Get options and place into structure*/
-  options = get_options(argc, argv, optStr, long_opts);
-  if (options.err)
-    {
-      fprintf(stderr, "Error parsing options\n");
-      return 1;
-    }
+  /* Get options */
+  options = get_options(argc, argv);
+
+  /* There is no error checking here because
+     the function outputs an error message.
+     Plus, individual program parts can simply
+     test before executing
+   */
 
   /* Initiate connection */
+#if OFFLINE_ENABLED
+  #warning "Skipped server connection code. Features may not function"
+#else
   ret = __init_cli(client, options);
   if (ret < 0)
     {
-      fprintf(stderr, "Error connecting to server\n");
+      fprintf(stderr, "Error connecting to server\b");
       return 1;
     }
+#endif
 
   /* Handle command */
   switch(__get_cmd(options))
     {
-    case 1:
-      /* Copy */
+    case CMD_COPY:
       ret = handle_copy(client, options);
       if (ret < 0)
         return 1;
       break;
 
-    case 2:
-      /* Paste */
+    case CMD_GET:
       ret = handle_paste(client, options);
       if (ret < 0)
         return 1;
       break;
 
-    case 3:
-      /* Get */
+    case CMD_PASTE:
       ret = handle_get(client, options);
       if (ret < 0)
         return 1;
+      break;
+
+    case CMD_HELP:
+      print_help();
+      break;
+
+    case CMD_VERSION:
+      print_version();
       break;
 
     default:
@@ -118,10 +123,14 @@ __get_cmd(netclip_opts_t opts)
 {
   if (opts.copy)
     return 1;
-  else if (opts.paste)
-    return 2;
   else if (opts.get)
+    return 2;
+  else if (opts.paste)
     return 3;
+  else if (opts.help)
+    return 4;
+  else if (opts.version)
+    return 5;
   else
     return -1;
 }
@@ -130,11 +139,6 @@ __get_cmd(netclip_opts_t opts)
 static int
 __init_cli(netclip_sock_t cli, netclip_opts_t options)
 {
-  if (options.err) return -1;
-
-  if (!options.host)
-    options.host = "127.0.0.1"; // default to local host
-
   cli = netclip_cli_init(options.host, 8899);
   if (cli < 0)
     return -1;

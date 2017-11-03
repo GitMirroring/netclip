@@ -36,8 +36,6 @@
 #include "funcs.h"
 #include <config.h>
 
-#define SYSV 1
-
 // global variables
 clip_stack_t *root_stack; // this is the stack for the clippings
 
@@ -57,7 +55,7 @@ int main(int argc, char **argv)
     If true, then all of this code is not needed because the init system does
     that for us.
    */
-#if WITH_SYSV
+#if WITH_SYSV || WITH_OPENRC
 
   /* Daemon Setup */
   pid_t pid, sid;
@@ -72,6 +70,9 @@ int main(int argc, char **argv)
 
   if (pid > 0)
     {
+#if DEBUG
+      printf("Child process id: %d\n", pid);
+#endif
       exit (EXIT_SUCCESS);
     }
 
