@@ -20,3 +20,6 @@ src/netclip/Makefile.in
 src/netclip/Makefile
 src/netclipd/Makefile.in
 src/netclipd/Makefile
+build
+include/config.h.in
+autom4te.cache

@@ -26,45 +26,42 @@
 #include "funcs.h"
 #include <config.h>
 
+
 static int
 __get_fsize(FILE*);
 
-static int
-__set_copy(netclip_opts_t);
+static char*
+__read_input(netclip_opts_t);
+
+static void
+__set_file(netclip_opts_t);
 
 int
 handle_copy(int conn, netclip_opts_t options)
 {
   int ret; // general purpose return value
 
-  // make a clip
-  if (options.outfd)
-    {
-      ret = __set_copy(options);
-      if (ret < 0)
-        {
-          fprintf(stderr, "Error reading file\n");
-          return -1;
-        }
-    }
+  __set_file(options); // quick function to set file if not already set
 
-  clip_t *tmp = clip_new(options.copy, NULL); // TODO: paste in local id
-  if (!tmp)
+  // first, read input
+  char *buffer = __read_input(options);
+
+  // make a new clipping
+  clip_t *clip = clip_new(buffer, ((options.host) ? options.host : NULL ));
+  if (!clip)
     {
-      fprintf(stderr, "Error creating clipping\n");
+      fprintf(stderr, "Error creating new clipping\n");
       return -1;
     }
 
-  // send data to host with command
-  ret = netclip_net_send(conn, NCR_CREAT, tmp);
+  ret = netclip_net_send(conn, NCR_CREAT, clip);
   if (ret < 0)
     {
       fprintf(stderr, "Error sending clipping\n");
       return -1;
     }
 
-  // done
-  free(tmp);
+  free(buffer);
 
   return 0;
 }
@@ -73,12 +70,6 @@ int
 handle_paste(int conn, netclip_opts_t options)
 {
   int ret;
-
-  if (options.err)
-    {
-      fprintf(stderr, "Error in options is set\n");
-      return -1; // option error is set...
-    }
 
   // send command
   ret = netclip_net_send(conn, NCR_READ, NULL);
@@ -103,11 +94,7 @@ handle_paste(int conn, netclip_opts_t options)
       return -1;
     }
 
-  // For now, output to given stream
-  if (!options.outfd)
-      options.outfd = stdout; // this may not work...
-
-  fprintf(options.outfd, "%s\n", buf);
+  fprintf(options.fd, "%s\n", buf);
 
   free(buf);
 
@@ -143,10 +130,7 @@ handle_get(int conn, netclip_opts_t options)
       fprintf(stderr, "Error recieving data\n");
     }
 
-  if (!options.outfd)
-    options.outfd = stdout;
-
-  fprintf(options.outfd, "%s\n", buf);
+  fprintf(options.fd, "%s\n", buf);
 
   free(buf);
 
@@ -164,24 +148,60 @@ __get_fsize(FILE *f)
   return s;
 }
 
-static int
-__set_copy(netclip_opts_t options)
+
+static char*
+__read_input(netclip_opts_t options)
 {
-  options.copy = NULL; // clear the pointer
-
-  options.copy = malloc(__get_fsize(options.outfd));
-  if (!options.copy)
+  char *buf = calloc(0, sizeof(char)); // make a zero length pointer
+  if (!buf)
     {
-      fprintf(stderr, "Error allocating copy buffer\n");
-      return -1;
+      fprintf(stderr, "Error allocating memeory\n");
+      return NULL;
     }
 
-  int ret = fread(options.copy, 1, __get_fsize(options.outfd), options.outfd);
-  if (ret < 0)
+  int size = 0;
+  int ch;
+  while ((ch = fgetc(options.fd)) != EOF)
     {
-      fprintf(stderr, "Error encountered in reading file\n");
-      return -1;
+      buf = realloc(buf, sizeof(buf) + 1); // append a char each time
+      if (!buf)
+        {
+          fprintf(stderr, "Error allocating memory\n");
+          return NULL;
+        }
+
+      buf[size++] = ch; // append the char
     }
 
-  return 0;
+  buf = realloc(buf, sizeof(buf) + 1);
+  if (!buf)
+    {
+      fprintf(stderr, "Error allocating memory\n");
+      return NULL;
+    }
+
+  buf[size] = '\0'; // add null terminator
+
+  return buf;
+}
+
+static void
+__set_file(netclip_opts_t options)
+{
+  if (!options.fd)
+    {
+      if (options.copy)
+        {
+          options.fd = stdout;
+        }
+      else if (options.paste || options.get)
+        {
+          options.fd = stdin;
+        }
+      else
+        {
+          options.fd = NULL;
+        }
+    }
+
 }

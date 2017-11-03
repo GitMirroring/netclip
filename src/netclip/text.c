@@ -36,15 +36,15 @@ print_help()
      "netclip is used for interfacing with the netclip package. This program\n"
      "is only the shell front end. This provides usage within the shell.\n"
      "Usage:\n"
-     "netclip [option] [text]\n"
+     "netclip [option(s)] [arguments]\n"
      "Options:\n\n"
-     "-h --host  : select the host to connect to\n"
-     "-c --copy  : copy [text] to clipboard\n"
-     "-p --paste : retrieves the top item from the stack and prints it\n"
-     "-g --get   : like paste, but it pops the entry\n"
-     "--help     : print this screen\n"
-     "-v         : show version info\n"
-     "--verbose  : show verbose printing\n"
+     "-h --host    : select the host to connect to\n"
+     "-c --copy    : copy [text] to clipboard\n"
+     "-p --paste   : retrieves the top item from the stack and prints it\n"
+     "-g --get     : like paste, but it pops the entry\n"
+     "   --help    : print this screen\n"
+     "-v --version : show version info\n"
+     "--verbose    : show verbose printing\n"
      "\n"
      "Report bugs to netclip-bug@nongnu.org\n"
      "Package homepage <https://savannah.nongnu.org/projects/netclip/>\n"
@@ -57,5 +57,5 @@ void
 print_version()
 {
   printf
-    ("%s", PACKAGE_STRING);
+    ("%s\n", PACKAGE_STRING);
 }

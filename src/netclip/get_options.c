@@ -24,32 +24,41 @@
 #include <netclip.h>
 #include <getopt.h>
 #include "funcs.h"
+#include <unistd.h>
+
+netclip_opts_t options;
+
+static int opt_long_index;
+
+static struct option arg_options[] =
+  {
+    { "copy",    no_argument,       NULL, 'c' },
+    { "paste",   no_argument,       NULL, 'p' },
+    { "get",     no_argument,       NULL, 'g' },
+    { "file",    required_argument, NULL, 'f' },
+    { "help",    no_argument,       NULL, 'h' },
+    { "verbose", no_argument,       NULL, 'V' },
+    { "version", no_argument,       NULL, 'v' },
+    { "host",    optional_argument, NULL, 'i' },
+    {0,0,0,0}
+  };
+
+static const char *opt_str = "cpghVvf:i:";
+
+static void
+__init_options(void);
 
 netclip_opts_t
-get_options(int argc, char **argv, const char *optstr, const struct option *opts)
+get_options(int argc, char **argv)
 {
-  netclip_opts_t options;
+  __init_options(); // set defaults of argument structure
 
-  int opt;
-  int idx = 0;
+  int c;
 
-  while (1)
+  while ((c = getopt_long(argc, argv, opt_str, arg_options, NULL)) != -1)
     {
-      opt = getopt_long(argc, argv, optstr, opts, &idx);
-
-      if (opt == -1)
-        break;
-
-      switch(opt)
+      switch (c)
         {
-        case 0:
-          if (opts[idx].flag != 0)
-            break;
-
-        case 'h':
-          options.help = 1;
-          break;
-
         case 'v':
           options.version = 1;
           break;
@@ -58,45 +67,55 @@ get_options(int argc, char **argv, const char *optstr, const struct option *opts
           options.verbose = 1;
           break;
 
-        case 'i':
-          if (optarg)
-            options.host = optarg;
-          else
-            options.err = 1;
-
-          break;
-
         case 'c':
-          options.copy = optarg;
+          options.copy = 1;
           break;
 
         case 'p':
-          options.paste = 1;
+          options.copy = 1;
           break;
+	
+	case 'h':
+	  options.help = 1;
+	  break;
 
         case 'g':
           options.get = 1;
           break;
 
         case 'f':
-          options.outfd = fopen(optarg, "r+"); // read and write file
-          if (!options.outfd)
-            {
-              fprintf(stderr, "Error opening file\n");
-              options.err = 1;
-              break;
-            }
+          if (optarg)
+            options.fd = fopen(optarg, "r+");
 
+          if (!options.fd)
+              options.fd = NULL;
           break;
 
-        case '?':
-          options.err = 1;
-          break;
+        case 'i':
+          if (optarg)
+            options.host = optarg;
+          else
+            options.host = "127.0.0.1";
 
-        default:
-          abort();
+        case ':':
+	case '?':
+	default:
+	    abort();
         }
     }
 
   return options;
+}
+
+static void
+__init_options(void)
+{
+  options.copy    = 0;
+  options.get     = 0;
+  options.version = 0;
+  options.help    = 0;
+  options.verbose = 0;
+  options.host    = NULL;
+  options.paste   = 0;
+  options.fd      = NULL;
 }

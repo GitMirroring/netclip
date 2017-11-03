@@ -60,6 +60,7 @@ IMPROVEMENTS
 [    ]  *. Modify the start_server function to not take a pointer.
 [    ]  *. Possibly add dbus support
 [    ]  *. Add systemd.socket support later down the road
+[    ]  *. Need to rewrite netclip's option handling system
 
 BUGS
 ----

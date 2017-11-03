@@ -38,6 +38,11 @@ AC_ARG_WITH([openrc],  [Enable OpenRC support],
 AC_ARG_WITH([sysv],    [Enable systemv init support],
                        [AC_DEFINE(WITH_SYSV, [1], [SysV is supported])],
                        [AC_DEFINE(WITH_SYSV, [0], [SysV is not supported])])
+
+AC_ARG_ENABLE([offline], [If set, will not run server connection code],
+			 [AC_DEFINE(OFFLINE_ENABLED, [1], [Offline is enabled])],
+			 [AC_DEFINE(OFFLINE_ENABLED, [0], [Offline is disabled])])
+
 # Add start system configuration
 
 AC_CONFIG_MACRO_DIR([m4])
