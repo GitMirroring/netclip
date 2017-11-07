@@ -54,10 +54,17 @@ handle_copy(int conn, netclip_opts_t options)
       return -1;
     }
 
-  ret = netclip_net_send(conn, NCR_CREAT, clip);
+  ret = netclip_net_send_cmd(conn, NCR_CREAT);
   if (ret < 0)
     {
-      fprintf(stderr, "Error sending clipping\n");
+      fprintf(stderr, ANSI_COLOR_RED "Error sending command\n" ANSI_COLOR_RESET);
+      return -1;
+    }
+
+  ret = netclip_net_send(conn, clip);
+  if (ret < 0)
+    {
+      fprintf(stderr, ANSI_COLOR_RED "Error sending clipping\n" ANSI_COLOR_RESET);
       return -1;
     }
 
@@ -72,7 +79,7 @@ handle_paste(int conn, netclip_opts_t options)
   int ret;
 
   // send command
-  ret = netclip_net_send(conn, NCR_READ, NULL);
+  ret = netclip_net_send_cmd(conn, NCR_READ);
   if (ret < 0)
     {
       fprintf(stderr, "Error sending command\n");
@@ -80,15 +87,8 @@ handle_paste(int conn, netclip_opts_t options)
     }
 
   // read clipping
-  char *buf = malloc(512);
-  if (!buf)
-    {
-      fprintf(stderr, "Could not allocate buffer\n");
-      return -1;
-    }
-
-  ret = netclip_net_recv(conn, buf);
-  if (ret < 0)
+  char *buf = netclip_net_recv(conn);
+  if (!ret)
     {
       fprintf(stderr, "Could not read data\n");
       return -1;
@@ -109,25 +109,19 @@ handle_get(int conn, netclip_opts_t options)
   int ret;
 
   // send command
-  ret = netclip_net_send(conn, NCR_GET, NULL);
+  ret = netclip_net_send_cmd(conn, NCR_GET);
   if (ret < 0)
     {
       fprintf(stderr, "Could not send command\n");
       return -1;
     }
 
-  char *buf = malloc(512);
+  // read data
+  char *buf = netclip_net_recv(conn);
   if (!buf)
     {
-      fprintf(stderr, "Error allocating buffer\n");
-      return -1;
-    }
-
-  // read data
-  ret = netclip_net_recv(conn, buf);
-  if (ret < 0)
-    {
       fprintf(stderr, "Error recieving data\n");
+      return -1;
     }
 
   fprintf(options.fd, "%s\n", buf);

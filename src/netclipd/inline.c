@@ -66,35 +66,12 @@ log_code(enum err c)
 }
 
 void
-close_daemon(int sock, clip_stack_t *stack)
+close_daemon(int sock, clip_stack_t *stack, int status)
 {
   // close the socket, free the clipstack, and exit
   close(sock);
   clip_stack_free(stack);
   syslog(LOG_INFO, "netclipd is closing");
   closelog();
-}
-
-/* Key
-
-   1  -- create
-   2  -- read
-   3  -- get
-   4  -- null
-   -1 -- error
- */
-
-int
-eval_code(char *code)
-{
-  if (!strcmp(code, NCR_CREAT))
-    return 1;
-  else if (!strcmp(code, NCR_READ))
-    return 2;
-  else if (!strcmp(code, NCR_GET))
-    return 3;
-  else if (!strcmp(code, NCR_NIL))
-    return 4;
-  else
-    return -1;
+  exit(status);
 }

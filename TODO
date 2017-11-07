@@ -62,6 +62,9 @@ IMPROVEMENTS
 [    ]  *. Add systemd.socket support later down the road
 [done]  *. Need to rewrite netclip's option handling system
 [    ]  *. Fix memory leaks in lib::clipstack::clip_stack_new (valgrind)
+[xxxx]  *. Change recieve functions to dynamically allocate a buffer to be
+           the exact size needed using realloc
+[    ]  *. Readjust rest of project to acompany changes to net api
 
 BUGS
 ----

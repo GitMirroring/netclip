@@ -49,8 +49,12 @@ clip_new(char *data, char *sender)
   if (!tmp)     return NULL;
   tmp->buffer = malloc (sizeof(data));
   if (!tmp->buffer) return NULL;
-  tmp->buffer = strdup (data);
-  tmp->sender = ((sender != NULL) ? strdup(sender) : NULL );
+  memcpy(tmp->buffer, data, sizeof(data));
+  if (sender != NULL)
+    memcpy(tmp->sender, sender, sizeof(sender));
+  else
+    tmp->sender = NULL;
+
   tmp->size   = sizeof (tmp->buffer);
 
   return tmp;

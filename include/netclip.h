@@ -35,15 +35,17 @@
 #include <syslog.h>
 
 /* Request macros */
-#define NCR_CREAT "create"
-#define NCR_READ  "read"
-#define NCR_GET   "get"
-#define NCR_NIL   "nothing"
+#define NCR_KILL  0
+#define NCR_CREAT 1
+#define NCR_READ  2
+#define NCR_GET   3
 
 // color stuff
 #define ANSI_COLOR_RED     "\x1b[31m"
 #define ANSI_COLOR_YELLOW  "\x1b[33m"
 #define ANSI_COLOR_RESET   "\x1b[0m"
+
+#define print_error(s, f) fprintf(stderr, ANSI_COLOR_RED s ANSI_COLOR_RESET, f);
 
 #define NC_DEFAULT_SIZE   32
 
@@ -109,13 +111,20 @@ netclip_cli_init(const char*, int);
 int
 netclip_serv_init(int);
 
+/* Send command */
+int
+netclip_net_send_cmd(int, int);
+
 /* Send a clip */
 int
-netclip_net_send(int, const char*, clip_t*);
+netclip_net_send(int, clip_t*);
+
+int
+netclip_net_recv_cmd(int);
 
 /* Recv a clip */
-int
-netclip_net_recv(int, char*);
+char *
+netclip_net_recv(int);
 
 void
 netclip_net_close(int);

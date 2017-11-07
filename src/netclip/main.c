@@ -30,6 +30,8 @@
 #include "funcs.h"
 #include <config.h>
 
+#define IS_DAEMON 0
+
 /* constants for commands */
 enum
   {
@@ -55,7 +57,6 @@ __init_cli(netclip_sock_t, netclip_opts_t);
 
 int main(int argc, char **argv)
 {
-
   int ret;
 
   /* Get options */
@@ -74,7 +75,7 @@ int main(int argc, char **argv)
   ret = __init_cli(client, options);
   if (ret < 0)
     {
-      fprintf(stderr, "Error connecting to server\b");
+      fprintf(stderr, "Error connecting to server\n");
       return 1;
     }
 #endif

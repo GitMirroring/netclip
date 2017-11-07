@@ -32,8 +32,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <config.h>
 
 /* begin */
+
+#define IS_DAEMON 1
+
+static int
+__write_int(int, int);
+
+static int
+__read_int(int);
 
 int
 netclip_cli_init(const char *host, int port)
@@ -69,7 +78,7 @@ netclip_cli_init(const char *host, int port)
   ret = connect(fd, servinfo->ai_addr, servinfo->ai_addrlen);
   if (ret != 0)
     return -1;
-  
+
   freeaddrinfo(servinfo);
 
   // socket is connected...
@@ -107,7 +116,7 @@ netclip_serv_init(int port)
   status = bind(fd, info->ai_addr, info->ai_addrlen);
   if (status != 0)
     return -1;
-  
+
   freeaddrinfo(info);
 
   // bound
@@ -115,44 +124,125 @@ netclip_serv_init(int port)
 }
 
 int
-netclip_net_send(int fd, const char *req, clip_t *clip)
+netclip_net_send(int fd, clip_t *clip)
 {
   int status;
 
-  // first, send request so server knows what to do...
-  status = send(fd, req, sizeof req, 0);
-  if (status < 0)
+  char *buffer = clip->buffer;
+
+  // first, send size of data
+  int buf_size = sizeof(buffer) + 1;
+
+  status = __write_int(fd, buf_size);
+  if (status <= 0)
     return -1;
 
-  if (!clip)
-    return status; // if clip is not given, then don't send it
-
-  // send data
-  status = send(fd, clip->buffer, sizeof clip->buffer, 0);
-  if (status < 0)
+  // send actual data
+  status = write(fd, buffer, buf_size); // write out buffer
+  if (status <= 0)
     return -1;
+
+#if DEBUG
+#if IS_DAEMON
+  syslog(LOG_INFO, "Amount written: %d\n", status);
+#else
+  printf(ANSI_COLOR_YELLOW "Buffer recieved: %d\n" ANSI_COLOR_RESET, status);
+#endif
+#endif
+
 
   return status;
 }
 
-int
-netclip_net_recv(int fd, char *request)
+char *
+netclip_net_recv(int fd)
 {
   int status;
 
-  char buf[512];
+  // first, get size of data
+  int size = __read_int(fd);
+  if (size < 0)
+    return NULL;
 
-  status = recv(fd, buf, sizeof buf, 0);
-  if (status < 0)
-    return -1;
+  char *buffer = malloc(size);
+  if (!buffer)
+    return NULL;
 
-  request = strdup(buf);
+  status = read(fd, buffer, size);
+  if (status <= 0)
+    return NULL;
 
-  return status;
+  buffer[size] = '\0';
+
+#if DEBUG
+#if IS_DAEMON
+  syslog(LOG_INFO, "Buffer recieved: %s\n", buffer);
+#else
+  printf(ANSI_COLOR_YELLOW "Buffer recieved: %s\n" ANSI_COLOR_RESET, buffer);
+#endif
+#endif
+
+  return buffer;
+}
+
+int
+netclip_net_send_cmd(int fd, int cmd)
+{
+  return __write_int(fd, cmd);
+}
+
+int
+netclip_net_recv_cmd(int fd)
+{
+  return __read_int(fd);
 }
 
 void
 netclip_net_close(int fd)
 {
   close(fd);
+}
+
+static int
+__write_int(int fd, int val)
+{
+  int status;
+  int32_t conv = htonl(val);
+  char *number = (char *) &conv;
+  int left = sizeof(conv);
+
+  do {
+    status = write(fd, number, left);
+    if (status < 0)
+      return -1;
+    else
+      {
+        number += status;
+        left   -= status;
+      }
+  } while (left > 0);
+
+  return status;
+}
+
+static int
+__read_int(int fd)
+{
+  int status;
+  int32_t conv;
+  char *number = (char *) &conv;
+  int left = sizeof(conv);
+
+  do {
+    status = write(fd, number, left);
+    if (status < 0)
+      return -1;
+    else
+      {
+        number += status;
+        left   -= status;
+      }
+  } while (left > 0);
+
+  return ntohl(conv);
 }

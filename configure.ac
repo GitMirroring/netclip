@@ -27,25 +27,37 @@ AM_PROG_AR
 LT_INIT
 
 # Macros definition
-AC_ARG_WITH([systemd], [Enable systemd support],
+AC_ARG_WITH([systemd], [  --with-systemd Enable systemd support],
                        [AC_DEFINE([WITH_SYSTEMD],[1], [Systemd is supported])],
                        [AC_DEFINE(WITH_SYSTEMD, [0], [Systemd is not supported])])
 
-AC_ARG_WITH([openrc],  [Enable OpenRC support],
+AC_ARG_WITH([openrc],  [  --with-openrc Enable OpenRC support],
                        [AC_DEFINE(WITH_OPENRC, [1], [OpenRC is supported])],
                        [AC_DEFINE(WITH_OPENRC, [0], [OpenRC is not supported])])
 
-AC_ARG_WITH([sysv],    [Enable systemv init support],
+AC_ARG_WITH([sysv],    [  --with-sysv Enable systemv init support],
                        [AC_DEFINE(WITH_SYSV, [1], [SysV is supported])],
                        [AC_DEFINE(WITH_SYSV, [0], [SysV is not supported])])
 
-AC_ARG_ENABLE([offline], [If set, will not run server connection code],
+AC_ARG_ENABLE([offline], [  --enable-offline If set, will not run server connection code],
 			 [AC_DEFINE(OFFLINE_ENABLED, [1], [Offline is enabled])],
 			 [AC_DEFINE(OFFLINE_ENABLED, [0], [Offline is disabled])])
 
-AC_ARG_ENABLE([debug],   [If set, will enable some features for debugging],
+AC_ARG_ENABLE([debug],   [  --enable-debug If set, will enable some features for debugging],
 			 [AC_DEFINE(DEBUG, [1], [Debug mode is on])],
 			 [AC_DEFINE(DEBUG, [0], [Debug mode is off])])
+
+AC_ARG_ENABLE([api], [  --enable-api If api is to be built and installed],
+                     [AC_DEFINE(API_ENABLED, [0], [Api is enabled])],
+                     [AC_DEFINE(API_ENABLED, [1], [Api is disabled])])
+
+AC_ARG_ENABLE([shell-tool], [  --enable-shell-tool If the shell tool should be built and installed],
+                            [AC_DEFINE(SHELL_ENABLED, [0], [Shell tool is being enabled])],
+                            [AC_DEFINE(SHELL_ENABLED, [1], [Shell tool is being disabled])])
+
+# Figure out what is going to be built
+AM_CONDITIONAL([BUILD_SHELL], [test x$SHELL_ENABLED = xtrue])
+AM_CONDITIONAL([BUILD_API],   [test x$API_ENABLED   = xtrue])
 
 # Add start system configuration
 

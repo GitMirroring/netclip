@@ -74,10 +74,10 @@ get_options(int argc, char **argv)
         case 'p':
           options.copy = 1;
           break;
-	
-	case 'h':
-	  options.help = 1;
-	  break;
+
+        case 'h':
+          options.help = 1;
+          break;
 
         case 'g':
           options.get = 1;
@@ -88,7 +88,7 @@ get_options(int argc, char **argv)
             options.fd = fopen(optarg, "r+");
 
           if (!options.fd)
-              options.fd = NULL;
+            options.fd = NULL;
           break;
 
         case 'i':

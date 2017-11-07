@@ -36,9 +36,6 @@
 #include <signal.h>
 #include <config.h>
 
-// is logging started?
-#define IS_LOGGING 0
-
 enum err
   {
     NO_CONNECT    = 0,
@@ -69,15 +66,11 @@ log_code(enum err c);
 
 /* Frees daemon resources */
 void
-close_daemon(int, clip_stack_t*);
+close_daemon(int, clip_stack_t*, int);
 
 /* Create server and exit if failed */
 int
 start_server(int);
-
-/* Returns a number relating to the code */
-int
-eval_code(char *);
 
 /* Actual main loop for daemon */
 int

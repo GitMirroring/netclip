@@ -23,7 +23,13 @@ AM_CPPFLAGS      = -I$(top_srcdir)/include
 AM_CCFLAGS       = -Wall -Wextra -Werror -pedantic -O2
 #AM_LDFLAGS =
 
-bin_PROGRAMS     = netclip
+if BUILD_SHELL
+NETCLIP = netclip
+else
+NETCLIP =
+endif
+
+bin_PROGRAMS     = $(NETCLIP)
 
 netclip_SOURCES  = main.c \
 				   command_handlers.c \

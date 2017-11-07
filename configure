@@ -635,6 +635,10 @@ ac_subst_vars='am__EXEEXT_FALSE
 am__EXEEXT_TRUE
 LTLIBOBJS
 LIBOBJS
+BUILD_API_FALSE
+BUILD_API_TRUE
+BUILD_SHELL_FALSE
+BUILD_SHELL_TRUE
 CPP
 LT_SYS_LIBRARY_PATH
 OTOOL64
@@ -765,10 +769,9 @@ with_systemd
 with_openrc
 with_sysv
 enable_offline
-<<<<<<< HEAD
 enable_debug
-=======
->>>>>>> d61bcd50bcc4040d1c0ed679f86bbe57ac2522c1
+enable_api
+enable_shell_tool
 '
       ac_precious_vars='build_alias
 host_alias
@@ -1409,11 +1412,10 @@ Optional Features:
   --enable-fast-install[=PKGS]
                           optimize for fast installation [default=yes]
   --disable-libtool-lock  avoid locking (might break parallel builds)
-If set, will not run server connection code
-<<<<<<< HEAD
-If set, will enable some features for debugging
-=======
->>>>>>> d61bcd50bcc4040d1c0ed679f86bbe57ac2522c1
+  --enable-offline If set, will not run server connection code
+  --enable-debug If set, will enable some features for debugging
+  --enable-api If api is to be built and installed
+  --enable-shell-tool If the shell tool should be built and installed
 
 Optional Packages:
   --with-PACKAGE[=ARG]    use PACKAGE [ARG=yes]
@@ -1426,9 +1428,9 @@ Optional Packages:
   --with-gnu-ld           assume the C compiler uses GNU ld [default=no]
   --with-sysroot[=DIR]    Search for dependent libraries within DIR (or the
                           compiler's sysroot if not specified).
-Enable systemd support
-Enable OpenRC support
-Enable systemv init support
+  --with-systemd Enable systemd support
+  --with-openrc Enable OpenRC support
+  --with-sysv Enable systemv init support
 
 Some influential environment variables:
   CC          C compiler command
@@ -11896,7 +11898,6 @@ $as_echo "#define OFFLINE_ENABLED 0" >>confdefs.h
 fi
 
 
-<<<<<<< HEAD
 # Check whether --enable-debug was given.
 if test "${enable_debug+set}" = set; then :
   enableval=$enable_debug;
@@ -11909,8 +11910,48 @@ $as_echo "#define DEBUG 0" >>confdefs.h
 fi
 
 
-=======
->>>>>>> d61bcd50bcc4040d1c0ed679f86bbe57ac2522c1
+# Check whether --enable-api was given.
+if test "${enable_api+set}" = set; then :
+  enableval=$enable_api;
+$as_echo "#define API_ENABLED 0" >>confdefs.h
+
+else
+
+$as_echo "#define API_ENABLED 1" >>confdefs.h
+
+fi
+
+
+# Check whether --enable-shell-tool was given.
+if test "${enable_shell_tool+set}" = set; then :
+  enableval=$enable_shell_tool;
+$as_echo "#define SHELL_ENABLED 0" >>confdefs.h
+
+else
+
+$as_echo "#define SHELL_ENABLED 1" >>confdefs.h
+
+fi
+
+
+# Figure out what is going to be built
+ if test x$SHELL_ENABLED = xtrue; then
+  BUILD_SHELL_TRUE=
+  BUILD_SHELL_FALSE='#'
+else
+  BUILD_SHELL_TRUE='#'
+  BUILD_SHELL_FALSE=
+fi
+
+ if test x$API_ENABLED   = xtrue; then
+  BUILD_API_TRUE=
+  BUILD_API_FALSE='#'
+else
+  BUILD_API_TRUE='#'
+  BUILD_API_FALSE=
+fi
+
+
 # Add start system configuration
 
 
@@ -12054,6 +12095,14 @@ Usually this means the macro was only invoked conditionally." "$LINENO" 5
 fi
 if test -z "${am__fastdepCC_TRUE}" && test -z "${am__fastdepCC_FALSE}"; then
   as_fn_error $? "conditional \"am__fastdepCC\" was never defined.
+Usually this means the macro was only invoked conditionally." "$LINENO" 5
+fi
+if test -z "${BUILD_SHELL_TRUE}" && test -z "${BUILD_SHELL_FALSE}"; then
+  as_fn_error $? "conditional \"BUILD_SHELL\" was never defined.
+Usually this means the macro was only invoked conditionally." "$LINENO" 5
+fi
+if test -z "${BUILD_API_TRUE}" && test -z "${BUILD_API_FALSE}"; then
+  as_fn_error $? "conditional \"BUILD_API\" was never defined.
 Usually this means the macro was only invoked conditionally." "$LINENO" 5
 fi
 

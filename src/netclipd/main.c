@@ -135,12 +135,12 @@ int main(int argc, char **argv)
   if (ret != 0)
     {
       log_code(OTHER);
-      close_daemon(server, root_stack);
+      close_daemon(server, root_stack, EXIT_FAILURE);
     }
 
   syslog(LOG_INFO, "Successful execution");
 
-  close_daemon(server, root_stack);
+  close_daemon(server, root_stack, EXIT_SUCCESS);
 
   return ret;
 }
