@@ -21,8 +21,8 @@
 
  */
 
-#ifndef DECLS_H
-#define DECLS_H
+#ifndef NETCLIP_H
+#define NETCLIP_H
 
 #include <sys/queue.h>
 #include <stdlib.h>
@@ -35,10 +35,10 @@
 #include <syslog.h>
 
 /* Request macros */
-#define NCR_KILL  0
-#define NCR_CREAT 1
-#define NCR_READ  2
-#define NCR_GET   3
+#define NCR_KILL  0 // kill server
+#define NCR_CREAT 1 // copy
+#define NCR_READ  2 // get
+#define NCR_GET   3 // pop
 
 // color stuff
 #define ANSI_COLOR_RED     "\x1b[31m"
@@ -66,6 +66,14 @@ typedef struct clip_stack
   int      top_idx;    // index of top item
   int      max_size;   // total allowed size of stack
 } clip_stack_t;
+
+typedef struct _nc_session
+{
+  int     conn;       // connection file descriptor
+  char   *local_host; // buffer containing local host of this machine
+  clip_t *clip;       // current working clip
+  int     stack_stat; // status of stack, 0 is ok, -1 empty, 1 full
+} nc_session_t;
 
 /* Declaration of functions */
 
@@ -129,6 +137,24 @@ netclip_net_recv(int);
 void
 netclip_net_close(int);
 
-/* Functions for handling the config file */
+/* API functions */
 
-#endif // DELCS_H
+int
+nc_init(nc_session_t *, char *, int);
+
+char *
+nc_get(nc_session_t *);
+
+char *
+nc_pop(nc_session_t *);
+
+int
+nc_copy(nc_session_t *, char *);
+
+int
+nc_stat_stack(nc_session_t *);
+
+int
+nc_close(nc_session_t *);
+
+#endif // NETCLIP_H

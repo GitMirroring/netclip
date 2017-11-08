@@ -50,7 +50,7 @@ PROJECT DEVELOPMENT PLAN
 [    ]     *. Use signals
 [????]  *. Enable support for systemd, openrc, and sysv
 [    ]  *. Write C API for use in different programs
-[    ]     *. Functions for initiation, copy, paste, get, etc..
+[done]     *. Functions for initiation, copy, paste, get, etc..
 [    ]  *. Write python API
 
 IMPROVEMENTS
@@ -64,7 +64,9 @@ IMPROVEMENTS
 [    ]  *. Fix memory leaks in lib::clipstack::clip_stack_new (valgrind)
 [xxxx]  *. Change recieve functions to dynamically allocate a buffer to be
            the exact size needed using realloc
-[    ]  *. Readjust rest of project to acompany changes to net api
+[done]  *. Readjust rest of project to acompany changes to net api
+[    ]  *. Add kill function to API
+
 
 BUGS
 ----

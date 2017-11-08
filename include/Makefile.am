@@ -18,6 +18,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-netclipdir = $(includedir)/netclip
+#netclipdir = $(includedir)/netclip
 
-netclip_HEADERS = netclip.h
+#netclip_HEADERS = netclip.h
+include_HEADERS = netclip.h

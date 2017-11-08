@@ -24,5 +24,11 @@ AM_CCFLAGS  = -Wall -Wextra -Werror -pedantic
 
 lib_LTLIBRARIES = libnetclip.la
 
-libnetclip_la_SOURCES = clipstack.c net.c
+libnetclip_la_SOURCES = clipstack.c \
+						net.c \
+						api_init.c \
+						api_copy.c \
+						api_get.c \
+						api_stat.c
+
 libnetclip_la_LDFLAGS = -version-info 0:0:0
