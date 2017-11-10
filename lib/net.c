@@ -33,10 +33,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <config.h>
+#include <stdint.h>
 
 /* begin */
 
-#define IS_DAEMON 1
+#define IS_DAEMON
 
 static int
 __write_int(int, int);
@@ -55,7 +56,7 @@ netclip_cli_init(const char *host, int port)
   memset(&hints, 0, sizeof hints);
   hints.ai_family   = AF_UNSPEC;   // unspecified family
   hints.ai_socktype = SOCK_STREAM; // socket stream socket
-  hints.ai_flags    = AI_PASSIVE;  // fill in ip for me
+  //  hints.ai_flags    = AI_PASSIVE;  // fill in ip for me
 
   // quick little conv
   char number[10];
@@ -126,30 +127,41 @@ netclip_serv_init(int port)
 int
 netclip_net_send(int fd, clip_t *clip)
 {
+  /*
+
+    FIXME: Something is wrong with the sending and recieving of data
+
+   */
+
   int status;
 
-  char *buffer = clip->buffer;
-
   // first, send size of data
-  int buf_size = sizeof(buffer) + 1;
+  int buf_size = strlen(clip->buffer);
+
+#if DEBUG
+#ifdef IS_DAEMON
+  syslog(LOG_INFO, "Size of outgoing buffer: %d", buf_size);
+#else
+  printf("Size of outgoing buffer: %d", buf_size);
+#endif
+#endif
 
   status = __write_int(fd, buf_size);
   if (status <= 0)
     return -1;
 
   // send actual data
-  status = write(fd, buffer, buf_size); // write out buffer
+  status = write(fd, clip->buffer, buf_size); // write out buffer
   if (status <= 0)
     return -1;
 
 #if DEBUG
-#if IS_DAEMON
+#ifdef IS_DAEMON
   syslog(LOG_INFO, "Amount written: %d\n", status);
 #else
   printf(ANSI_COLOR_YELLOW "Buffer recieved: %d\n" ANSI_COLOR_RESET, status);
 #endif
 #endif
-
 
   return status;
 }
@@ -157,25 +169,56 @@ netclip_net_send(int fd, clip_t *clip)
 char *
 netclip_net_recv(int fd)
 {
+  /*
+
+    FIXME: Something is wrong with the sending and recieving of data
+
+  */
+
   int status;
 
   // first, get size of data
   int size = __read_int(fd);
-  if (size < 0)
-    return NULL;
+  if (size == -2 || size <= 0) /* Specifc error code: no -2's should be sent */
+    {
+#if DEBUG
+      syslog(LOG_ERR, "Error reading command");
+#endif
+      return NULL;
+    }
+
+#if DEBUG
+  syslog(LOG_INFO, "Size of buffer read: %d\n", size);
+#endif
 
   char *buffer = malloc(size);
   if (!buffer)
-    return NULL;
+    {
+#ifdef IS_DAEMON
+      syslog(LOG_ERR, "Error allocating buffer");
+#else
+      fprintf(stderr, "Error allocating buffer\n");
+#endif
+      return NULL;
+    }
 
   status = read(fd, buffer, size);
   if (status <= 0)
-    return NULL;
+    {
+#ifdef IS_DAEMON
+      syslog(LOG_ERR, "Error in read function");
+      syslog(LOG_ERR, "Status: %d", status);
+#else
+      fprintf(stderr, "Error in read function\n");
+#endif
+      return NULL;
+    }
 
+  // FIXME: could this be a problem?
   buffer[size] = '\0';
 
 #if DEBUG
-#if IS_DAEMON
+#ifdef IS_DAEMON
   syslog(LOG_INFO, "Buffer recieved: %s\n", buffer);
 #else
   printf(ANSI_COLOR_YELLOW "Buffer recieved: %s\n" ANSI_COLOR_RESET, buffer);
@@ -204,23 +247,14 @@ netclip_net_close(int fd)
 }
 
 static int
-__write_int(int fd, int val)
+__write_int(int fd, int32_t val)
 {
   int status;
-  int32_t conv = htonl(val);
-  char *number = (char *) &conv;
-  int left = sizeof(conv);
+  int32_t write_val = htonl(val);
 
-  do {
-    status = write(fd, number, left);
-    if (status < 0)
-      return -1;
-    else
-      {
-        number += status;
-        left   -= status;
-      }
-  } while (left > 0);
+  status = write(fd, &write_val, sizeof(int32_t));
+  if (status <= 0)
+    return -1;
 
   return status;
 }
@@ -228,21 +262,14 @@ __write_int(int fd, int val)
 static int
 __read_int(int fd)
 {
-  int status;
-  int32_t conv;
-  char *number = (char *) &conv;
-  int left = sizeof(conv);
+  int     status;
+  int32_t val;
 
-  do {
-    status = write(fd, number, left);
-    if (status < 0)
-      return -1;
-    else
-      {
-        number += status;
-        left   -= status;
-      }
-  } while (left > 0);
+  status = read(fd, &val, sizeof(int32_t));
+  if (status <= 0)
+    return -2;
 
-  return ntohl(conv);
+  val = ntohl(val);
+
+  return val;
 }

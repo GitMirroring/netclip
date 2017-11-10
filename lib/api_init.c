@@ -32,22 +32,17 @@
 #include <unistd.h>
 #include <linux/if_link.h>
 
-static char*
-__get_localhost(void);
-
 int
 nc_init(nc_session_t *session, char *host, int port)
 {
   int ret;
 
+  if (host == NULL)
+    host = "127.0.0.1";
+
   /* Connect to server */
   session->conn = netclip_cli_init(host, port);
   if (session->conn < 0)
-    return -1;
-
-  /* Get local data */
-  session->local_host = __get_localhost();
-  if (!session->local_host)
     return -1;
 
   /* stat stack */
@@ -62,43 +57,11 @@ nc_close(nc_session_t *session)
   netclip_net_close(session->conn);
 
   // these may be stack allocated, so they might need to get changed
-  free(session->clip);
-  free(session->local_host);
+  // FIXME: This is causing some errors
+  // if (session->clip) free(session->clip);
 
   // this should be heap allocated
-  free(session);
+  //  free(session);
 
   return 0;
-}
-
-static char*
-__get_localhost(void)
-{
-  struct ifaddrs *ifaddrs, *ifa;
-  int fam, s, n;
-  char *host = malloc(NI_MAXHOST);
-  if (!host)
-    return NULL;
-
-  if (getifaddrs(&ifaddrs) < 0)
-    return NULL;
-
-  for (ifa = ifaddrs, n = 0; ifa != NULL; ifa = ifa->ifa_next, n++)
-    {
-      if (ifa->ifa_addr == NULL)
-        continue;
-
-      fam = ifa->ifa_addr->sa_family;
-      if (fam == AF_INET || fam == AF_INET6)
-        {
-          s = getnameinfo(ifa->ifa_addr, (fam == AF_INET) ? sizeof(struct sockaddr_in) :
-                          sizeof(struct sockaddr_in6),
-                          host, NI_MAXHOST, NULL, 0, NI_NUMERICHOST);
-          if (s != 0) return NULL;
-        }
-    }
-
-  freeifaddrs(ifaddrs);
-
-  return host;
 }

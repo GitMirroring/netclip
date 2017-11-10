@@ -48,6 +48,7 @@
 #define print_error(s, f) fprintf(stderr, ANSI_COLOR_RED s ANSI_COLOR_RESET, f);
 
 #define NC_DEFAULT_SIZE   32
+#define NC_DEFAULT_PORT   8899
 
 /* Declaration of types */
 
@@ -70,7 +71,6 @@ typedef struct clip_stack
 typedef struct _nc_session
 {
   int     conn;       // connection file descriptor
-  char   *local_host; // buffer containing local host of this machine
   clip_t *clip;       // current working clip
   int     stack_stat; // status of stack, 0 is ok, -1 empty, 1 full
 } nc_session_t;

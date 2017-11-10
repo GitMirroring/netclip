@@ -50,6 +50,9 @@ __handle_read(int conn, clip_stack_t *stack);
 static int
 __handle_get(int conn, clip_stack_t *stack);
 
+static void
+__dump_stack(clip_stack_t *stack);
+
 int
 main_loop(int server, clip_stack_t *stack)
 {
@@ -81,6 +84,11 @@ main_loop(int server, clip_stack_t *stack)
           fprintf(stderr, "Error handling connection\n");
           return -1;
         }
+
+      // after each connection, dump the stack for debugging
+#if DEBUG
+      __dump_stack(stack);
+#endif
 
       if (kill) break;
     }
@@ -173,7 +181,6 @@ static int
 __handle_create(int conn, clip_stack_t *stack, char *host)
 {
   // read clipping data
-
   int ret;
   char *buffer = netclip_net_recv(conn);
   if (!buffer)
@@ -252,4 +259,11 @@ static int
 __handle_nothing(void)
 {
   return 0; // There is nothing to really do for this for now...
+}
+
+/* Just a debugging function to output the contents of the stack */
+static void
+__dump_stack(clip_stack_t *stack)
+{
+  #warning "__dump_stack is not implemented"
 }

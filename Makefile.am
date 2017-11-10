@@ -18,3 +18,6 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 SUBDIRS = lib src doc include
+
+# a handly little command
+

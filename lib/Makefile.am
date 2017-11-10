@@ -19,7 +19,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 AM_CPPFLAGS = -I$(top_srcdir)/include
-AM_CCFLAGS  = -Wall -Wextra -Werror -pedantic
+AM_CCFLAGS  = -Wall -Wextra -Werror -pedantic -02 -g
 # AM_LDFLAGS =
 
 lib_LTLIBRARIES = libnetclip.la

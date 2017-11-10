@@ -36,7 +36,7 @@ nc_copy(nc_session_t *session, char *buffer)
     return -1;
 
   // send data
-  ret = netclip_net_send(session->conn, clip_new(buffer, session->local_host));
+  ret = netclip_net_send(session->conn, clip_new(buffer, NULL));
   if (ret < 0)
     return -1;
 

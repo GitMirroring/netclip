@@ -98,7 +98,7 @@ __do_get(nc_session_t *session)
   if (!data)
     return -1;
 
-  session->clip = clip_new(data, session->local_host);
+  session->clip = clip_new(data, NULL);
   if (!session->clip)
     return -1;
 
@@ -119,7 +119,7 @@ __do_pop(nc_session_t *session)
   if (!data)
     return -1;
 
-  session->clip = clip_new(data, session->local_host);
+  session->clip = clip_new(data, NULL);
   if (!session->clip)
     return -1;
 
